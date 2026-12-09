@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #090d18;
+  color: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: #090d18;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.1), transparent 28rem),
+    radial-gradient(circle at 90% 10%, rgba(167, 139, 250, 0.1), transparent 30rem),
+    #090d18;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.32);
+}
+
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-white/10 bg-panel/90 shadow-xl backdrop-blur;
+  }
+
+  .panel-hover {
+    @apply transition duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-panelLight;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 px-4 py-2.5 font-semibold text-white shadow-glowBlue transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 font-semibold text-slate-200 transition hover:border-white/20 hover:bg-white/10 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .button-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-rose-400/30 bg-rose-400/10 px-4 py-2.5 font-semibold text-rose-200 transition hover:bg-rose-400/20 active:scale-[0.98];
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-slate-100 transition placeholder:text-slate-500 focus:border-sky-400/60;
+  }
+
+  .label {
+    @apply mb-2 block text-sm font-semibold text-slate-300;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.2em] text-sky-300;
+  }
+
+  .page-title {
+    @apply text-3xl font-black tracking-tight text-white sm:text-4xl;
+  }
+
+  .page-description {
+    @apply mt-2 max-w-3xl leading-7 text-slate-400;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-semibold text-slate-300;
+  }
+
+  .option-button {
+    @apply w-full rounded-xl border border-white/10 bg-white/5 p-4 text-left text-slate-200 transition hover:border-sky-400/50 hover:bg-sky-400/10;
+  }
+}
+
+.prose-german {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: #dbeafe;
+}
+
+.scrollbar-thin {
+  scrollbar-color: #334155 transparent;
+  scrollbar-width: thin;
+}
